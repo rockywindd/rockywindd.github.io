@@ -52,10 +52,11 @@ nav a:hover{color:var(--ink)}
   display:flex;align-items:flex-end;
   padding:120px 0 64px;
   color:var(--white);
-  /* 可替换位①：换首屏照片改下面 url(...) */
+  /* 可替换位①：换首屏照片改下面 url(...)
+     手机竖屏裁切严重时，把 center 改成 center 35% 之类调整焦点 */
   background:
-    linear-gradient(180deg,rgba(10,37,64,.08),rgba(10,37,64,.62)),
-    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80") center / cover no-repeat;
+    linear-gradient(180deg,rgba(10,37,64,.12),rgba(10,37,64,.66)),
+    url("https://xla-persist.xingliu.art/artifacts/user/NmJ7fuqEwA2DG3ZH.jpg") center / cover no-repeat;
 }
 .hero-inner{max-width:760px}
 .eyebrow{
@@ -151,11 +152,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <header>
   <div class="wrap">
-    <div class="brand">吸一口风rocky <span>· 背包环游中国</span></div>
+    <div class="brand">吸一口风rocky</div>
     <nav>
-      <a href="#about">关于</a>
-      <a href="#roadbook">实时路书</a>
-      <a href="#gallery">影像集</a>
+      <a href="#about" style="font-size: 14px;">关于</a>
+      <a href="#roadbook" style="font-size: 14px;">环游中国路径</a>
+      <a href="#gallery" style="font-size: 14px;">大好河山</a>
     </nav>
   </div>
 </header>
@@ -163,9 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="hero">
   <div class="wrap">
     <div class="hero-inner">
-      <div class="eyebrow">Backpacking Across China</div>
       <h1>背包环游中国</h1>
-      <p class="sub">hi，我是rocky。</p>
     </div>
   </div>
 </section>
@@ -179,7 +178,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </div>
       <div class="about-card">
         <p class="label">频道名：</p>
-        <p class="value">吸一口风rocky</p>
+        <p class="value" style="white-space: pre-wrap;">吸一口风rocky
+全网同名：b站、抖音、小红书、视频号、YouTube</p>
       </div>
     </div>
   </div>
@@ -189,11 +189,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap reveal">
     <div class="roadbook-box">
       <div class="section-head">
-        <h2>Rocky 环游中国的轨迹</h2>
-        <p>不用点进去，在这里就能拖动地图看完整轨迹和每日记录。</p>
+        <h2>rocky 环游中国的轨迹</h2>
+        <p></p>
       </div>
       <!-- 可替换位③：路书换嵌入链接，同步改 iframe src 与下方外链 href -->
-      <iframe src="https://chenxuan520.github.io/roadbook/?shareID=e86baf2f-26d9-4c66-b81f-9040063c4bcc" title="Rocky 环游中国轨迹地图" loading="lazy" allowfullscreen></iframe>
+      <iframe src="https://chenxuan520.github.io/roadbook/?shareID=e86baf2f-26d9-4c66-b81f-9040063c4bcc" title="rocky 环游中国轨迹地图" loading="lazy" allowfullscreen></iframe>
       <p class="roadbook-link"><a href="https://chenxuan520.github.io/roadbook/?shareID=e86baf2f-26d9-4c66-b81f-9040063c4bcc" target="_blank" rel="noopener">在新窗口打开完整路书</a></p>
     </div>
   </div>
@@ -202,29 +202,29 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="gallery">
   <div class="wrap reveal">
     <div class="section-head">
-      <h2>环游中国影像集</h2>
-      <p>路上拍的风景，走到新的地方就换一批。</p>
+      <h2>中国这么大！</h2>
+      <p>风光在路上。</p>
     </div>
     <!-- 可替换位②：五张图换 src（首图整幅 + 四张一排） -->
     <div class="cards">
       <div class="card card-lead">
         <div class="card-img">
-          <img src="https://xla-persist.xingliu.art/artifacts/user/NmJ7fuqEwA2DG3ZH.jpg" alt="落日下的背包客" loading="lazy">
+          <img src="https://xla-persist.xingliu.art/artifacts/user/8XUlmO3aPG8uAGOx.jpg" alt="" loading="lazy">
         </div>
       </div>
       <div class="card">
         <div class="card-img">
-          <img src="https://xla-persist.xingliu.art/artifacts/user/CMsevLBL0fEYSyUM.png" alt="山脊上的独行剪影" loading="lazy">
+          <img src="https://xla-persist.xingliu.art/artifacts/user/CMsevLBL0fEYSyUM.png" alt="" loading="lazy">
         </div>
       </div>
       <div class="card">
         <div class="card-img">
-          <img src="https://xla-persist.xingliu.art/artifacts/user/nxerpZgvhc9uePjW.png" alt="山脊观景台与风力发电机" loading="lazy">
+          <img src="https://xla-persist.xingliu.art/artifacts/user/nxerpZgvhc9uePjW.png" alt="" loading="lazy">
         </div>
       </div>
       <div class="card">
         <div class="card-img">
-          <img src="https://xla-persist.xingliu.art/artifacts/user/Xmeon2xM0p1Bri8P.jpg" alt="喀斯特峰林与竹筏江面" loading="lazy">
+          <img src="https://xla-persist.xingliu.art/artifacts/user/Xmeon2xM0p1Bri8P.jpg" alt="" loading="lazy">
         </div>
       </div>
       <div class="card">
@@ -238,7 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <footer>
   <div class="wrap">
-    <div>© 2026 吸一口风rocky · 背包环游中国</div>
+    <div>© 2026 吸一口风rocky</div>
     <div>身临其境，探索世界。</div>
   </div>
 </footer>
