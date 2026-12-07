@@ -1,254 +1,261 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>吸一口风rocky · 背包环游中国</title>
 <style>
-  :root{
-    --white:#ffffff;
-    --ink:#0A2540;
-    --muted:#5b7185;
-    --light:#E8F0F7;
-    --line:rgba(10,37,64,.12);
-    --radius:18px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    background:var(--white);
-    color:var(--ink);
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
-  }
-  img{display:block;width:100%}
-  a{color:inherit;text-decoration:none}
+:root{
+  --white:#ffffff;
+  --ink:#0A2540;
+  --muted:#5b7185;
+  --light:#E8F0F7;
+  --line:rgba(10,37,64,.12);
+  --radius:18px;
+  --font-stack:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-stack);
+  background:var(--white);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
+  line-break:strict;
+}
+img{display:block;width:100%;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+section{padding:96px 0}
 
-  .wrap{width:min(1120px,92vw);margin:0 auto}
+/* ---------- 顶栏 ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  height:64px;
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:15px;font-weight:800;letter-spacing:.02em}
+.brand span{color:var(--muted);font-weight:400}
+nav{display:flex;gap:26px}
+nav a{font-size:13px;color:var(--muted);transition:color .2s ease}
+nav a:hover{color:var(--ink)}
 
-  /* 顶部 */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    background:rgba(255,255,255,.82);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{
-    height:64px;display:flex;align-items:center;justify-content:space-between;
-  }
-  .brand{font-weight:800;letter-spacing:.02em;font-size:15px}
-  .brand span{color:var(--muted);font-weight:500;margin-left:8px}
-  .nav-links{display:flex;gap:22px;font-size:13px;color:var(--muted)}
-  .nav-links a:hover{color:var(--ink)}
+/* ---------- 首屏 ---------- */
+.hero{
+  min-height:100svh;
+  display:flex;align-items:flex-end;
+  padding:120px 0 64px;
+  color:var(--white);
+  /* 可替换位①：换首屏照片改下面 url(...) */
+  background:
+    linear-gradient(180deg,rgba(10,37,64,.08),rgba(10,37,64,.62)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80") center / cover no-repeat;
+}
+.hero-inner{max-width:760px}
+.eyebrow{
+  display:inline-block;
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  padding:8px 16px;
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:999px;
+  margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(42px,7vw,86px);
+  font-weight:800;line-height:1.02;letter-spacing:-.03em;
+  margin-bottom:16px;
+}
+.hero .sub{font-size:17px;color:rgba(255,255,255,.92)}
 
-  /* 首屏 */
-  .hero{
-    min-height:100svh;
-    display:flex;align-items:flex-end;
-    padding:120px 0 64px;
-    background:
-      linear-gradient(180deg,rgba(10,37,64,.08),rgba(10,37,64,.62)),
-      url("/Users/a14590/Desktop/杂") center/cover no-repeat;
-    color:#fff;
-  }
-  .hero-inner{max-width:760px}
-  .eyebrow{
-    display:inline-block;font-size:12px;letter-spacing:.18em;
-    text-transform:uppercase;color:rgba(255,255,255,.78);
-    border:1px solid rgba(255,255,255,.35);
-    padding:6px 12px;border-radius:999px;margin-bottom:22px;
-  }
-  .hero h1{
-    font-size:clamp(42px,7vw,86px);
-    line-height:1.02;letter-spacing:-.03em;font-weight:800;
-  }
-  .hero p{
-    margin-top:18px;max-width:560px;color:rgba(255,255,255,.82);
-    font-size:15px;
-  }
+/* ---------- 通用区块头 / H2 ---------- */
+h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;line-height:1.1}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+  margin-bottom:34px;
+}
+.section-head p{max-width:420px;color:var(--muted);font-size:14px}
 
-  /* 通用区块 */
-  section{padding:96px 0}
-  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
-  .section-head h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;line-height:1.1}
-  .section-head p{color:var(--muted);font-size:14px;max-width:420px}
+/* ---------- 关于 ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.about-grid h2{font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:800}
+.about-grid .desc{color:var(--muted);max-width:460px;margin-top:18px}
+.about-card{
+  background:var(--light);
+  border-radius:var(--radius);
+  padding:28px 30px;
+}
+.about-card .label{font-size:13px;color:var(--muted)}
+.about-card .value{font-size:20px;font-weight:800;color:var(--ink);margin-top:6px}
 
-  /* 关于文本框 */
-  .about{
-    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;
-  }
-  .about-card{
-    background:var(--light);
-    border-radius:var(--radius);
-    padding:34px;
-  }
-  .about-card p{color:var(--muted);font-size:15px}
-  .about-card p + p{margin-top:16px}
-  .about h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
+/* ---------- 影像集 ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{
+  background:var(--light);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.card-lead{grid-column:1 / -1}
+.card-img{height:200px;overflow:hidden}
+.card-lead .card-img{height:460px}
+.card-img img{height:100%;object-fit:cover;object-position:center;transition:transform .7s ease}
+.card:hover .card-img img{transform:scale(1.04)}
 
-  /* 图片卡片 */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{
-    border-radius:var(--radius);overflow:hidden;background:var(--light);
-    border:1px solid var(--line);
-  }
-  .card img{height:300px;object-fit:cover;transition:transform .7s ease}
-  .card:hover img{transform:scale(1.04)}
-  .card-body{padding:18px 18px 22px}
-  .card-body h3{font-size:16px;margin-bottom:6px}
-  .card-body p{color:var(--muted);font-size:13px}
+/* ---------- 实时路书 ---------- */
+.roadbook-box{
+  background:var(--light);
+  border-radius:24px;
+  padding:28px;
+}
+.roadbook-box iframe{
+  display:block;width:100%;height:640px;
+  background:var(--white);
+  border:0;border-radius:16px;
+}
+.roadbook-link{font-size:13px;color:var(--muted);margin-top:14px}
+.roadbook-link a{color:var(--ink);text-decoration:underline}
 
-  /* 路书嵌入 */
-  .roadbook{background:var(--light);border-radius:24px;padding:28px}
-  .embed{
-    width:100%;border:0;border-radius:16px;background:#fff;
-    display:block;
-  }
-  .embed.map{height:460px}
-  .embed.doc{height:560px;margin-top:18px}
-  .embed-note{
-    font-size:12px;color:var(--muted);margin-top:12px;
-  }
+/* ---------- 页脚 ---------- */
+footer{
+  border-top:1px solid var(--line);
+  padding:46px 0 60px;
+  font-size:13px;color:var(--muted);
+}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-  /* 页脚 */
-  footer{
-    padding:46px 0 60px;border-top:1px solid var(--line);
-    color:var(--muted);font-size:13px;
-  }
-  .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* ---------- 滚动显现 ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
 
-  /* 入场动画 */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-  .reveal.show{opacity:1;transform:none}
-
-  @media (max-width:900px){
-    .about{grid-template-columns:1fr}
-    .gallery{grid-template-columns:1fr}
-    .card img{height:260px}
-    .nav-links{display:none}
-    .hero{padding-bottom:48px}
-    section{padding:72px 0}
-  }
+/* ---------- 移动端 ---------- */
+@media (max-width:900px){
+  section{padding:72px 0}
+  nav{display:none}
+  .hero{padding-bottom:48px}
+  .about-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .card-img{height:220px}
+  .card-lead .card-img{height:260px}
+  .roadbook-box iframe{height:520px}
+}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap nav">
+  <div class="wrap">
     <div class="brand">吸一口风rocky <span>· 背包环游中国</span></div>
-    <nav class="nav-links">
+    <nav>
       <a href="#about">关于</a>
-      <a href="#gallery">路上</a>
       <a href="#roadbook">实时路书</a>
+      <a href="#gallery">影像集</a>
     </nav>
   </div>
 </header>
 
-<!-- 首屏：这里换你最满意的一张路上照片 -->
 <section class="hero">
-  <div class="wrap hero-inner">
-    <div class="eyebrow">Backpacking Across China</div>
-    <h1>背包环游中国</h1>
-    <p>hi，我是rocky。</p>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="eyebrow">Backpacking Across China</div>
+      <h1>背包环游中国</h1>
+      <p class="sub">hi，我是rocky。</p>
+    </div>
   </div>
 </section>
 
-<!-- 关于：文本框 -->
 <section id="about">
-  <div class="wrap about reveal">
-    <div>
-      <h2>关于 Rocky<br>和这趟没有终点的路。</h2>
-      <p style="color:var(--muted);font-size:15px;max-width:460px;">
-        从广东出发，往西走，经过广西、贵州、云南，川西，深入西藏，再往北到达新疆，穿过内蒙，北至漠河，东至抚远，沿着沿海城市一路南下，最后回到广东。
-        搭乘火车、高铁、大巴车、顺风车等一切可行的交通工具，主要是坐火车。
-      </p>
-    </div>
-    <div class="about-card">
-      <p><strong>账号名：</strong>吸一口风rocky</p>
-      <p><strong>系列：</strong>背包环游中国</p>
-      <p><strong>现在：</strong>在路上。实时位置和路线见下方路书。</p>
-      <p><strong>想说的话：</strong>如果你也在路上，或者准备出发，欢迎顺着路书来找我。</p>
+  <div class="wrap reveal">
+    <div class="about-grid">
+      <div>
+        <h2>2026年10月27号，我出发了。</h2>
+        <p class="desc">从广东出发，往西走，经过广西、贵州、云南，川西，深入西藏，再往北到达新疆，穿过内蒙，北至漠河，东至抚远，沿着沿海城市一路南下，最后回到广东。搭乘火车、高铁、大巴车、顺风车等一切可行的交通工具，主要是坐火车。</p>
+      </div>
+      <div class="about-card">
+        <p class="label">频道名：</p>
+        <p class="value">吸一口风rocky</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 图片位：3 个，替换 src 即可 -->
+<section id="roadbook">
+  <div class="wrap reveal">
+    <div class="roadbook-box">
+      <div class="section-head">
+        <h2>Rocky 环游中国的轨迹</h2>
+        <p>不用点进去，在这里就能拖动地图看完整轨迹和每日记录。</p>
+      </div>
+      <!-- 可替换位③：路书换嵌入链接，同步改 iframe src 与下方外链 href -->
+      <iframe src="https://chenxuan520.github.io/roadbook/?shareID=e86baf2f-26d9-4c66-b81f-9040063c4bcc" title="Rocky 环游中国轨迹地图" loading="lazy" allowfullscreen></iframe>
+      <p class="roadbook-link"><a href="https://chenxuan520.github.io/roadbook/?shareID=e86baf2f-26d9-4c66-b81f-9040063c4bcc" target="_blank" rel="noopener">在新窗口打开完整路书</a></p>
+    </div>
+  </div>
+</section>
+
 <section id="gallery">
   <div class="wrap reveal">
     <div class="section-head">
-      <h2>路上看到的</h2>
-      <p>三张图，三个瞬间。以后走到新的地方，就换一张。</p>
+      <h2>环游中国影像集</h2>
+      <p>路上拍的风景，走到新的地方就换一批。</p>
     </div>
-    <div class="gallery">
-      <article class="card">
-        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="路上的风景" loading="lazy" />
-        <div class="card-body">
-          <h3>第一段路</h3>
-          <p>把出发那天先放在这里。</p>
+    <!-- 可替换位②：五张图换 src（首图整幅 + 四张一排） -->
+    <div class="cards">
+      <div class="card card-lead">
+        <div class="card-img">
+          <img src="https://xla-persist.xingliu.art/artifacts/user/NmJ7fuqEwA2DG3ZH.jpg" alt="落日下的背包客" loading="lazy">
         </div>
-      </article>
-      <article class="card">
-        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80" alt="山野与湖" loading="lazy" />
-        <div class="card-body">
-          <h3>山和湖</h3>
-          <p>去有风的地方。</p>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://xla-persist.xingliu.art/artifacts/user/CMsevLBL0fEYSyUM.png" alt="山脊上的独行剪影" loading="lazy">
         </div>
-      </article>
-      <article class="card">
-        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80" alt="远方的路" loading="lazy" />
-        <div class="card-body">
-          <h3>下一站</h3>
-          <p>还没到，但已经在路上。</p>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://xla-persist.xingliu.art/artifacts/user/nxerpZgvhc9uePjW.png" alt="山脊观景台与风力发电机" loading="lazy">
         </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 实时路书：把下面两个 iframe 的 src 换成你的高德/腾讯文档嵌入链接 -->
-<section id="roadbook">
-  <div class="wrap reveal">
-    <div class="section-head">
-      <h2>实时路书</h2>
-      <p>上面看路线，下面看每日记录。你在文档里更新，这里会自动同步。</p>
-    </div>
-    <div class="roadbook">
-      <!-- 替换：高德地图“分享 → 嵌入地图”生成的 src -->
-      <iframe
-        class="embed map"
-        src=""
-        srcdoc="<div style='font-family:sans-serif;padding:40px;color:#5b7185'>把高德地图嵌入代码里的 iframe src 粘贴到这里，就能在网站内看实时路线。</div>"
-        title="环华路线地图"
-        loading="lazy"
-      ></iframe>
-
-      <!-- 替换：腾讯文档公开链接（需允许嵌入） -->
-      <iframe
-        class="embed doc"
-        src=""
-        srcdoc="<div style='font-family:sans-serif;padding:40px;color:#5b7185'>把腾讯文档公开链接放进 iframe 的 src，就能在网站内查看每日路书。</div>"
-        title="环华路书文档"
-        loading="lazy"
-      ></iframe>
-
-      <p class="embed-note">提示：腾讯文档需设为“任何人可查看”并允许嵌入；高德地图用 PC 端“分享 → 嵌入地图”。</p>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://xla-persist.xingliu.art/artifacts/user/Xmeon2xM0p1Bri8P.jpg" alt="喀斯特峰林与竹筏江面" loading="lazy">
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://xla-persist.xingliu.art/artifacts/user/NasbW7EKZELrkQRP.jpg" alt="街边屋檐下的篝火" loading="lazy">
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap footer-inner">
+  <div class="wrap">
     <div>© 2026 吸一口风rocky · 背包环游中国</div>
     <div>身临其境，探索世界。</div>
   </div>
 </footer>
 
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+(function(){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
 </script>
+
 </body>
 </html>
